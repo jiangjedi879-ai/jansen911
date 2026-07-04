@@ -1,0 +1,100 @@
+.hero-card {
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #fff7ed, #ffffff 72%);
+  border: 1rpx solid #fdba74;
+}
+
+.hero-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #9a3412;
+}
+
+.hero-copy,
+.day-date,
+.spot-meta,
+.segment-item,
+.empty-copy {
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.section-card {
+  margin-bottom: 24rpx;
+}
+
+.day-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title,
+.slot-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.section-title {
+  font-size: 30rpx;
+}
+
+.slot-block {
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f1f5f9;
+}
+
+.slot-block:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.slot-title {
+  margin-bottom: 14rpx;
+  font-size: 28rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.spot-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.mini-pill {
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1rpx solid #fed7aa;
+  font-size: 22rpx;
+}
+
+.mini-pill::after {
+  border: none;
+}
+
+.segment-list {
+  padding: 14rpx 0 6rpx;
+}
+
+.segment-item {
+  padding: 8rpx 0;
+}
+
+.secondary-btn {
+  margin-top: 16rpx;
+  background: #ffffff;
+  color: #c2410c;
+  border: 1rpx solid #fdba74;
+  border-radius: 999rpx;
+}

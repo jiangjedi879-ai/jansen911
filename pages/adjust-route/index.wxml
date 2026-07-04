@@ -1,0 +1,117 @@
+<view class="page-shell">
+  <view wx:if="{{route}}" class="card hero-card">
+    <view class="hero-title">{{route.cityName || '行程微调'}}</view>
+    <view class="hero-copy">{{route.startDate}} - {{route.endDate}} · {{route.days.length}} 天</view>
+  </view>
+
+  <view wx:if="{{route}}" class="card section-card">
+    <view class="section-header">
+      <view>
+        <view class="section-title">选择日期</view>
+        <view class="section-copy">先切到某一天，再调整上午、下午、晚上的安排。</view>
+      </view>
+      <button class="mini-pill add-btn" size="mini" bindtap="handleAddPoi">地图补点</button>
+    </view>
+
+    <scroll-view class="day-tabs" scroll-x="true" enable-flex="true" show-scrollbar="false">
+      <block wx:for="{{route.days}}" wx:key="date">
+        <view
+          class="day-tab {{activeDayIndex === index ? 'is-active' : ''}}"
+          data-day-index="{{index}}"
+          bindtap="handleSelectDay"
+        >
+          <view class="day-tab-label">第 {{index + 1}} 天</view>
+          <view class="day-tab-date">{{item.date}}</view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <block wx:if="{{activeDay}}">
+    <block wx:for="{{slotSections}}" wx:key="key">
+      <view class="card section-card">
+        <view class="slot-header">
+          <view>
+            <view class="section-title">{{item.label}}</view>
+            <view class="section-copy">{{activeDay.date}}</view>
+          </view>
+        </view>
+
+        <block wx:if="{{item.spots.length}}">
+          <block wx:for="{{item.spots}}" wx:key="id" wx:for-item="spotItem">
+            <view class="spot-card">
+              <view class="spot-main">
+                <view class="spot-name">{{spotItem.name}}</view>
+                <view class="spot-meta">{{spotItem.address || '已添加到当前行程'}}</view>
+              </view>
+
+              <view class="spot-actions">
+                <button
+                  class="mini-pill"
+                  size="mini"
+                  data-slot="{{item.key}}"
+                  data-index="{{spotItem.slotIndex}}"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleMoveUp"
+                >
+                  上移
+                </button>
+                <button
+                  class="mini-pill"
+                  size="mini"
+                  data-slot="{{item.key}}"
+                  data-index="{{spotItem.slotIndex}}"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleMoveDown"
+                >
+                  下移
+                </button>
+                <button
+                  wx:if="{{canMoveToPreviousDay}}"
+                  class="mini-pill"
+                  size="mini"
+                  data-slot="{{item.key}}"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleMoveToPreviousDay"
+                >
+                  前一天
+                </button>
+                <button
+                  wx:if="{{canMoveToNextDay}}"
+                  class="mini-pill"
+                  size="mini"
+                  data-slot="{{item.key}}"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleMoveToNextDay"
+                >
+                  后一天
+                </button>
+                <button
+                  class="mini-pill"
+                  size="mini"
+                  data-slot="{{item.key}}"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleChangeSlot"
+                >
+                  换时段
+                </button>
+                <button
+                  class="mini-pill danger-btn"
+                  size="mini"
+                  data-spot-id="{{spotItem.id}}"
+                  bindtap="handleRemoveSpot"
+                >
+                  删除
+                </button>
+              </view>
+            </view>
+          </block>
+        </block>
+
+        <view wx:else class="empty-slot">这一时段还没有地点，支持地图补点后再微调。</view>
+      </view>
+    </block>
+  </block>
+
+  <button class="primary-btn submit-btn" bindtap="handleSaveAndContinue">保存并查看详情</button>
+</view>

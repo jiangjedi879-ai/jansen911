@@ -1,0 +1,33 @@
+<view class="page-shell">
+  <view class="card section-card">
+    <view class="section-title">上午</view>
+    <block wx:for="{{groupedRoute.morning}}" wx:key="id">
+      <view class="route-item">{{item.name}} · 建议停留{{item.stayDurationMinutes}}分钟</view>
+    </block>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">下午</view>
+    <block wx:for="{{groupedRoute.afternoon}}" wx:key="id">
+      <view class="route-item">{{item.name}} · 建议停留{{item.stayDurationMinutes}}分钟</view>
+    </block>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">晚上</view>
+    <block wx:for="{{groupedRoute.evening}}" wx:key="id">
+      <view class="route-item">{{item.name}} · 建议停留{{item.stayDurationMinutes}}分钟</view>
+    </block>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">路段耗时</view>
+    <block wx:for="{{segments}}" wx:key="fromSpotId">
+      <view class="segment-item">
+        {{item.fromSpotName}} → {{item.toSpotName}} · {{item.distanceKm}}km · 驾车约{{item.driveMinutes}}分钟
+      </view>
+    </block>
+  </view>
+
+  <button class="primary-btn" bindtap="handleAdjustRoute">调整路线</button>
+</view>

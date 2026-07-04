@@ -1,0 +1,78 @@
+.section-card {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.poi-btn {
+  margin-bottom: 20rpx;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.spot-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.spot-item.selected {
+  background: #fff7ed;
+}
+
+.spot-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.spot-meta {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+}
+
+.spot-flag {
+  color: #c2410c;
+  font-size: 24rpx;
+}
+
+.selected-item {
+  padding: 12rpx 0;
+  color: #374151;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.selected-copy {
+  flex: 1;
+  padding-right: 16rpx;
+}
+
+.selected-name {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.selected-meta {
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-top: 6rpx;
+}
+
+.remove-btn {
+  color: #c2410c;
+  border-color: #fdba74;
+}
+
+.empty-copy {
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}

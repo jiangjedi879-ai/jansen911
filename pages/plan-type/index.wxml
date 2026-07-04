@@ -1,0 +1,33 @@
+<view class="page-shell">
+  <view class="card hero-card">
+    <view class="hero-eyebrow">路线模板</view>
+    <view class="hero-title">{{cityName}}</view>
+    <view class="hero-copy">{{dateSummary}}</view>
+    <view class="hero-tip">先选一个出行风格，我们会帮你生成可继续编辑的草稿。</view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-label">本次计划</view>
+    <view class="summary-value">{{cityName}}</view>
+    <view class="summary-copy">{{dateSummary}}</view>
+  </view>
+
+  <view class="plan-list">
+    <block wx:for="{{planTypes}}" wx:key="id">
+      <view
+        class="card plan-card plan-card-{{item.id}}"
+        data-plan-type="{{item.id}}"
+        bindtap="handlePlanTypeTap"
+      >
+        <view class="plan-card-top">
+          <view>
+            <view class="plan-label">{{item.label}}</view>
+            <view class="plan-id">{{item.id}}</view>
+          </view>
+          <view class="plan-arrow">{{isCreating ? '创建中' : '选择'}}</view>
+        </view>
+        <view class="plan-description">{{item.description}}</view>
+      </view>
+    </block>
+  </view>
+</view>

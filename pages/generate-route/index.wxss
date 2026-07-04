@@ -1,0 +1,16 @@
+.section-card {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.route-item,
+.segment-item {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #e5e7eb;
+  color: #374151;
+}

@@ -1,0 +1,122 @@
+<view class="page-shell">
+  <view class="card hero-card">
+    <view class="hero-title">路游书行程助手</view>
+    <view class="hero-copy">先选目的地和日期，再开始整理这次想去的路线。</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">出发设置</view>
+    <view class="selector-row" bindtap="handleOpenCityPicker">
+      <view>
+        <view class="selector-label">目的地</view>
+        <view class="selector-value {{activeCity.id ? 'is-active' : ''}}">
+          {{activeCity.name || '请选择城市'}}
+        </view>
+      </view>
+      <view class="selector-action">选择</view>
+    </view>
+
+    <view class="date-grid">
+      <picker class="date-picker" mode="date" value="{{startDate}}" bindchange="handleStartDateChange">
+        <view class="date-card">
+          <view class="selector-label">开始日期</view>
+          <view class="date-value">{{startDate}}</view>
+        </view>
+      </picker>
+      <picker class="date-picker" mode="date" value="{{endDate}}" bindchange="handleEndDateChange">
+        <view class="date-card">
+          <view class="selector-label">结束日期</view>
+          <view class="date-value">{{endDate}}</view>
+        </view>
+      </picker>
+    </view>
+
+    <button class="primary-btn start-btn" bindtap="handleStartPlanning">
+      开始计划
+    </button>
+  </view>
+
+  <view wx:if="{{draftRoute}}" class="card section-card draft-card" bindtap="handleContinueDraft">
+    <view class="draft-badge">继续上次编辑</view>
+    <view class="draft-title">{{draftRoute.cityName}}</view>
+    <view class="draft-copy">{{draftRoute.dateRange}}</view>
+    <view class="draft-link">打开未完成草稿</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">未来计划</view>
+    <block wx:if="{{futureRoutes.length}}">
+      <block wx:for="{{futureRoutes}}" wx:key="id">
+        <view class="route-card" data-route-id="{{item.id}}" bindtap="handleOpenSavedRoute">
+          <view class="route-card-title">{{item.cityName}}</view>
+          <view class="route-card-date">{{item.dateRange}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-copy">还没有未来计划，选好目的地后开始创建。</view>
+  </view>
+
+  <view class="card section-card last-section">
+    <view class="section-title">历史行程</view>
+    <block wx:if="{{historyRoutes.length}}">
+      <block wx:for="{{historyRoutes}}" wx:key="id">
+        <view class="route-card history-route" data-route-id="{{item.id}}" bindtap="handleOpenSavedRoute">
+          <view class="route-card-title">{{item.cityName}}</view>
+          <view class="route-card-date">{{item.dateRange}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-copy">历史行程会在这里保存，方便回看。</view>
+  </view>
+
+  <view wx:if="{{isCityPickerOpen}}" class="city-picker-mask" bindtap="handleCloseCityPicker">
+    <view class="city-picker-sheet" catchtap="stopCityPickerTap">
+      <view class="city-picker-header">
+        <view class="city-picker-title">选择目的地</view>
+        <view class="city-picker-close" bindtap="handleCloseCityPicker">关闭</view>
+      </view>
+
+      <input
+        class="city-search"
+        type="text"
+        value="{{cityKeyword}}"
+        placeholder="搜索城市"
+        confirm-type="search"
+        bindinput="handleCityKeywordInput"
+      />
+
+      <view class="picker-section">
+        <view class="picker-section-title">热门城市</view>
+        <view class="city-row">
+          <block wx:for="{{popularCities}}" wx:key="id">
+            <view
+              class="city-pill {{activeCity.id === item.id ? 'active' : ''}}"
+              data-city-id="{{item.id}}"
+              bindtap="handleSelectCity"
+            >
+              {{item.name}}
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="picker-section">
+        <view class="picker-section-title">全部城市</view>
+        <block wx:if="{{filteredCities.length}}">
+          <view class="city-row all-city-row">
+            <block wx:for="{{filteredCities}}" wx:key="id">
+              <view
+                class="city-pill {{activeCity.id === item.id ? 'active' : ''}}"
+                data-city-id="{{item.id}}"
+                bindtap="handleSelectCity"
+              >
+                {{item.name}}
+              </view>
+            </block>
+          </view>
+        </block>
+        <view wx:else class="empty-search">没有找到匹配的城市</view>
+      </view>
+    </view>
+  </view>
+</view>

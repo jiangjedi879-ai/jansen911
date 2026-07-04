@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/plan-type/index",
+    "pages/adjust-route/index",
+    "pages/route-detail/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "路线规划",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7f7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

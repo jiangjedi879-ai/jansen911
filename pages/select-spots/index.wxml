@@ -1,0 +1,44 @@
+<view class="page-shell">
+  <view class="card section-card">
+    <view class="section-title">{{cityName}}景点库</view>
+    <button class="poi-btn" bindtap="handleAddPoi">地图搜索补充地点</button>
+    <block wx:for="{{curatedSpots}}" wx:key="id">
+      <view
+        class="spot-item {{selectedSpotsMap[item.id] ? 'selected' : ''}}"
+        data-spot="{{item}}"
+        bindtap="handleToggleSpot"
+      >
+        <view>
+          <view class="spot-name">{{item.name}}</view>
+          <view class="spot-meta">{{item.category}} · {{item.stayDurationMinutes}}分钟</view>
+        </view>
+        <view class="spot-flag">{{selectedSpotsMap[item.id] ? '已选' : '添加'}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">已选地点（{{selectedSpots.length}}）</view>
+    <block wx:if="{{selectedSpots.length}}">
+      <block wx:for="{{selectedSpots}}" wx:key="id">
+        <view class="selected-item">
+          <view class="selected-copy">
+            <view class="selected-name">{{item.name}}</view>
+            <view class="selected-meta">{{item.sourceType === 'poi' ? '地图搜索' : '景点库'}} · {{item.stayDurationMinutes}}分钟</view>
+          </view>
+          <button
+            size="mini"
+            plain="true"
+            class="remove-btn"
+            data-spot-id="{{item.id}}"
+            bindtap="handleRemoveSelected"
+          >
+            移除
+          </button>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-copy">还没有选择地点</view>
+    <button class="primary-btn" bindtap="handleGenerateRoute">生成路线</button>
+  </view>
+</view>

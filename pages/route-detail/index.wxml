@@ -1,0 +1,50 @@
+<view class="page-shell">
+  <view wx:if="{{route}}" class="card hero-card">
+    <view class="hero-title">{{routeTitle}}</view>
+    <view class="hero-copy">{{dateRangeLabel}} · {{planTypeLabel}}</view>
+  </view>
+
+  <block wx:if="{{route}}">
+    <block wx:for="{{daySections}}" wx:key="date">
+      <view class="card section-card">
+        <view class="day-header">
+          <view class="section-title">{{item.label}}</view>
+          <view class="day-date">{{item.date}}</view>
+        </view>
+
+        <block wx:for="{{item.slotSections}}" wx:key="key" wx:for-item="slotSection">
+          <view class="slot-block">
+            <view class="slot-title">{{slotSection.label}}</view>
+
+            <block wx:if="{{slotSection.spots.length}}">
+              <block wx:for="{{slotSection.spots}}" wx:key="id" wx:for-item="spotItem">
+                <view class="detail-item">
+                  <view>
+                    <view class="spot-name">{{spotItem.name}}</view>
+                    <view class="spot-meta">{{spotItem.address || '已加入当前时段'}}</view>
+                  </view>
+                  <button class="mini-pill" size="mini" data-spot="{{spotItem}}" bindtap="handleMapOpen">查看地图</button>
+                </view>
+              </block>
+
+              <block wx:if="{{slotSection.segments.length}}">
+                <view class="segment-list">
+                  <block wx:for="{{slotSection.segments}}" wx:key="fromSpotId" wx:for-item="segment">
+                    <view class="segment-item">
+                      {{segment.fromSpotName}} → {{segment.toSpotName}} · {{segment.distanceKm}}km · 公交约{{segment.transitMinutes}}分钟
+                    </view>
+                  </block>
+                </view>
+              </block>
+            </block>
+
+            <view wx:else class="empty-copy">这一时段暂时没有安排地点。</view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </block>
+
+  <button class="primary-btn" bindtap="handleEditRoute">继续修改路线</button>
+  <button wx:if="{{!isSavedView}}" class="secondary-btn" bindtap="handleSaveRoute">保存路线</button>
+</view>
